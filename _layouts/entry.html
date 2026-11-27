@@ -17,8 +17,8 @@ layout: site
   {% if page.authors %}<p class="entry__authors">{% include authors.html text=page.authors %}</p>{% endif %}
   <p class="entry__meta">{% if page.venue %}<em>{{ page.venue }}</em>{% endif %}{% if page.location %} · {{ page.location }}{% endif %}{% if page.date %}{% if kind == "publications" %}{% unless page.category == "inprep" %}, {{ page.date | date: "%Y" }}{% endunless %}{% else %} · {{ page.date | date: "%B %Y" }}{% endif %}{% endif %}</p>
   {% assign has_paper = false %}{% if page.paperurl and page.paperurl != "#" %}{% assign has_paper = true %}{% endif %}
-  {% if has_paper or page.codeurl %}
-    <p class="entry__links">{% if page.paperurl and page.paperurl != "#" %}<a class="btn" href="{{ page.paperurl }}">{% if page.category == "preprints" %}Preprint{% else %}Paper{% endif %}</a>{% endif %}{% if page.codeurl %}<a class="btn btn--quiet" href="{{ page.codeurl }}">Code</a>{% endif %}</p>
+  {% if has_paper or page.pdfurl or page.codeurl %}
+    <p class="entry__links">{% if page.paperurl and page.paperurl != "#" %}<a class="btn" href="{{ page.paperurl }}">{% if page.category == "preprints" %}Preprint{% else %}Paper{% endif %}</a>{% endif %}{% if page.pdfurl %}<a class="btn btn--quiet" href="{{ page.pdfurl | relative_url }}">PDF</a>{% endif %}{% if page.codeurl %}<a class="btn btn--quiet" href="{{ page.codeurl }}">Code</a>{% endif %}</p>
   {% endif %}
   {% if page.note %}<p class="entry__note">{{ page.note }}</p>{% endif %}
   {% if page.figure %}

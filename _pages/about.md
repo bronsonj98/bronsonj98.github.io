@@ -3,7 +3,7 @@ permalink: /
 layout: home
 title: "Moonseong Jeong"
 description: "Moonseong Jeong, also known as Bronson Jeong, is a PhD candidate in Computer Science at UCLA who develops statistical and machine-learning methods for human genetics, medical imaging, and health records that work when patient data cannot leave an institution and computing is limited."
-last_modified_at: 2026-11-10T01:30:00-08:00
+last_modified_at: 2026-11-26T18:00:00-08:00
 redirect_from:
   - /about/
   - /about.html
@@ -27,7 +27,7 @@ themes:
   - title: "3D medical imaging without a GPU cluster"
     text: "Training a new model for each three-dimensional imaging task requires labelled scans and GPU clusters that most hospitals do not have. RAPTOR (ICML 2025, Spotlight, top 2.6% of submissions) passes the slices of a volume through a frozen two-dimensional foundation model and compresses the output with random projections. No training takes place, and a full scan is embedded in about 6.5 seconds on one consumer graphics card. Across 10 benchmark tasks, RAPTOR had the highest accuracy on 7. Applied to brain MRI, its embeddings recovered 111 of 118 known genetic associations and found 126 new ones. With collaborators in ophthalmology and genetics, I am applying the same approach to retinal scans to study age-related macular degeneration alongside genetic risk."
   - title: "What health records miss"
-    text: "A health record contains a diagnosis only after a person is tested, seen, and coded, so disease that was present but not recognized leaves no trace. Among participants whose enrollment blood tests showed diabetes, kidney disease, or anemia, 19%, 32%, and 62% had no diagnosis or treatment on record, and five years later 81%, 55%, and 31% had been recognized. Case-finding models trained on recorded diagnoses found 23% to 29% fewer of the unrecognized cases than models trained on the blood tests (ML4H 2026). Whether a person is recognized is itself partly heritable, and my current work asks what this does to genetic studies that define disease from records."
+    text: "A health record contains a diagnosis only after a person is tested, seen, and coded, so disease that was present but not recognized leaves no trace. Among participants whose enrollment blood tests showed diabetes, kidney disease, or anemia, 19%, 32%, and 62% had no diagnosis or treatment on record, and of these, 81%, 55%, and 31% were recognized within five years. Case-finding models trained on recorded diagnoses found 23% to 29% fewer of the unrecognized cases than models trained on the blood tests (ML4H 2026). Whether a person is recognized is itself partly heritable, and my current work asks what this does to genetic studies that define disease from records."
   - title: "Opioid prescribing analytics inside a secure state system"
     text: "California's prescription drug monitoring program, CURES, records every controlled-substance prescription dispensed in the state. Under a collaboration approved by the California Department of Justice, I built the pipelines that turn these records, more than 200 million prescriptions to over 30 million people from about 400,000 prescribers, into analysis-ready data inside the Department's secure environment, and I analyze opioid exposure by region, prescriber specialty, and year, together with the effect of policy changes. Preliminary results were presented at the 2024 World Congress on Pain."
 honors:

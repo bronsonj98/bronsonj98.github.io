@@ -94,7 +94,7 @@ def fig_recognition(path):
         yr, p = pts[-1]
         b.append(dot(X(yr), Y(p), 4.6, col, PAPER, 2))
         b.append(t(X(yr) + 14, Y(p), f"{label} {p * 100:.0f}%", 13, INK))
-    write("fig_recognition", "".join(b), "Share of people with a diagnosis on record in the five years after a blood test in the disease range")
+    write("fig_recognition", "".join(b), "Share recognized within five years among participants with a disease-range blood test and no diagnosis on record")
 
 # ------------------------------------------------------------------ 3. RAPTOR: pipeline
 def fig_raptor():
