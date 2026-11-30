@@ -5,7 +5,7 @@ permalink: /publication/ml4h-recognition-delay
 excerpt: "Among UK Biobank participants whose enrollment blood assays were in the disease range, 19% (diabetes), 32% (chronic kidney disease), and 62% (anemia) had no diagnosis or treatment record. Of these unrecorded participants, 81%, 55%, and 31% were recognized within five years. When 10% of unrecorded participants are tested, gradient-boosting models trained on recorded diagnoses find 23–29% fewer people with disease-range values than models trained on the enrollment assays."
 date: 2026-10-22
 venue: Proceedings of the Machine Learning for Health Symposium (ML4H 2026), PMLR 346
-paperurl: "https://openreview.net/forum?id=icuB1d7to4"
+paperurl: "https://arxiv.org/abs/2611.36648"
 pdfurl: "/files/Jeong_ML4H2026_label_is_not_the_disease.pdf"
 codeurl: "https://github.com/bronsonj98/recognition-delay"
 citation: #
