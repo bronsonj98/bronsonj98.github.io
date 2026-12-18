@@ -1,3 +1,6 @@
+- key: "2026-12-16a"
+  date: 2026-12-16
+  text: "[Base Composition Confounds Classifier-Free Guidance in DNA Diffusion Models](/publication/iclr-basediff), with Prateek Anand and Sriram Sankararaman, is accepted at ICLR 2027."
 - key: "2026-10-26a"
   date: 2026-10-26
   text: "[MedJev](/publication/preprint-medjev), an evaluation of a laptop-scale medical language model as a zero-shot decision maker, is on arXiv with Simon Lee and Jeffrey Chiang's group."
