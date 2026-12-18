@@ -210,6 +210,44 @@ def fig_regena():
     b.append(t(300, 330, "each dot is one genetic variant, its effect in group A across and in group B up", 11.5, MUTED, "middle"))
     write("fig_regena", "".join(b), "Three readings of a gene-environment interaction signal: scale artefact, amplification, effect heterogeneity")
 
+# ------------------------------------------------------------------ 7. BaseDiff (ICLR 2027): GC content under guidance (real data)
+def fig_basediff():
+    # GC content (%) of 5,000 designed sequences per cell at guidance scales 0, 1, 2, 4, 6, read from the vector PDF of
+    # the paper's figure "GC content of generated samples against the guidance scale" (agrees with the text to 0.05 points).
+    ws = [0, 1, 2, 4, 6]
+    cells = [("GM12878", 45.93, [45.32, 43.46, 41.76, 39.22, 38.06], [45.32, 45.03, 44.96, 44.92, 45.80]),
+             ("HepG2",   46.47, [46.10, 45.11, 44.19, 42.89, 42.23], [46.10, 46.32, 46.54, 47.39, 48.28]),
+             ("K562",    49.27, [49.70, 51.70, 52.89, 54.37, 55.14], [49.70, 49.53, 49.47, 49.47, 49.16])]
+    lo, hi = 36, 57
+    py0, py1, pw = 74, 300, 146
+    def Y(v): return py1 - (py1 - py0) * (v - lo) / (hi - lo)
+    b = [t(78, 30, "GC content of designed enhancers (%)", 13.5, INK, "start", 600)]
+    for k, (name, real, cfg, cng) in enumerate(cells):
+        x0 = 78 + k * 178
+        def X(w): return x0 + pw * w / 6
+        for g in (40, 45, 50, 55):
+            b.append(line(x0, Y(g), x0 + pw, Y(g), RULE, 1))
+            if k == 0:
+                b.append(t(x0 - 10, Y(g), str(g), 12, MUTED, "end"))
+        b.append(line(x0, py1, x0 + pw, py1, GRAY_M, 1.2, "butt"))
+        for w in ws:
+            b.append(t(X(w), py1 + 16, str(w), 12, MUTED, "middle"))
+        b.append(t(x0 + pw / 2, 56, name, 13.5, INK, "middle", 500))
+        b.append(line(x0, Y(real), x0 + pw, Y(real), GRAY, 1.6, "butt", "3 4"))
+        for vals, col in ((cfg, ORANGE), (cng, BLUE)):
+            d = " ".join(f"{'M' if i == 0 else 'L'}{X(w):.1f},{Y(v):.1f}" for i, (w, v) in enumerate(zip(ws, vals)))
+            b.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>')
+            for w, v in zip(ws, vals):
+                b.append(dot(X(w), Y(v), 3.6, col, PAPER, 1.4))
+    b.append(t(78 + 178 + pw / 2, 338, "Guidance strength", 13, INK, "middle"))
+    b.append(line(78, 374, 100, 374, ORANGE, 2.4))
+    b.append(t(108, 374, "standard guidance", 12.5, MUTED))
+    b.append(line(246, 374, 268, 374, BLUE, 2.4))
+    b.append(t(276, 374, "composition-neutral guidance", 12.5, MUTED))
+    b.append(line(470, 374, 492, 374, GRAY, 1.6, "butt", "3 4"))
+    b.append(t(500, 374, "real enhancers", 12.5, MUTED))
+    write("fig_basediff", "".join(b), "GC content of designed enhancers against guidance strength, with standard and composition-neutral guidance")
+
 fig_summit()
 fig_recognition("/home/bronsonj/ml_4h/ehr_capture/results/recognition/camera_ready_20261029/revision/recognition_curves.tsv")
-fig_raptor(); fig_engine(); fig_sumrhe(); fig_regena()
+fig_raptor(); fig_engine(); fig_sumrhe(); fig_regena(); fig_basediff()
